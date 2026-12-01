@@ -94,6 +94,19 @@ let tActiva;
 function prepararLibro() {
   hojas = $$(".hoja");
 
+  // Luciérnagas de la página de introducción
+  $$(".frente.intro").forEach((intro) => {
+    for (let i = 0; i < 14; i++) {
+      const l = document.createElement("span");
+      l.className = "luciernaga";
+      l.setAttribute("aria-hidden", "true");
+      const t = 2 + Math.random() * 3;
+      l.style.cssText = `left:${5 + Math.random() * 90}%;top:${5 + Math.random() * 90}%;` +
+        `width:${t}px;height:${t}px;animation-duration:${3 + Math.random() * 4}s;animation-delay:${-Math.random() * 6}s`;
+      intro.prepend(l);
+    }
+  });
+
   hojas.forEach((hoja, i) => {
     const frente = hoja.querySelector(".frente");
     frente.insertAdjacentHTML("beforeend",
@@ -298,6 +311,7 @@ function prepararBienvenida() {
     $("#bienvenida").classList.add("salir");
     $("#escenario").classList.remove("oculto");
     if (cine) $("#escenario").classList.add("cine-entra");
+    if (hojas.length) marcarActiva(0);   // los textos de la introducción aparecen uno a uno
   };
 
   $("#btnAbrir").addEventListener("click", () => {
